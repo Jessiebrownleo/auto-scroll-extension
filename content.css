@@ -1,0 +1,523 @@
+/* Advanced Auto-Scroll Pro - Styles */
+
+#advanced-autoscroll-ui {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2147483647;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+#advanced-autoscroll-ui.autoscroll-visible {
+    pointer-events: all;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#advanced-autoscroll-ui.autoscroll-hidden {
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+}
+
+.autoscroll-panel {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 0;
+    width: 320px;
+    overflow: hidden;
+}
+
+.autoscroll-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.autoscroll-logo {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.autoscroll-title {
+    font-weight: 600;
+    font-size: 16px;
+    flex: 1;
+}
+
+.autoscroll-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+.autoscroll-close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.autoscroll-controls {
+    padding: 16px;
+}
+
+.autoscroll-speed-control {
+    margin-bottom: 16px;
+}
+
+.autoscroll-speed-control label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+#speed-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+    margin-bottom: 8px;
+    appearance: none;
+}
+
+#speed-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+#speed-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+#speed-value {
+    float: right;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.autoscroll-direction {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.direction-btn,
+.main-btn {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.direction-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.main-btn {
+    flex: 1;
+    height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.direction-btn:hover,
+.main-btn:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.direction-btn.active,
+.main-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: transparent;
+}
+
+.autoscroll-features {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.feature-btn {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 12px;
+    font-weight: 500;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.feature-btn:hover {
+    border-color: #667eea;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+.feature-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: transparent;
+}
+
+.autoscroll-status {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.status-label {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-item span:last-child {
+    font-weight: 600;
+    color: #333;
+    font-size: 13px;
+}
+
+.autoscroll-progress-bar {
+    height: 4px;
+    background: #f0f0f0;
+    position: relative;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+/* Floating toggle button */
+.autoscroll-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2147483646;
+    font-size: 24px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: pulse 2s infinite;
+}
+
+.autoscroll-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5), 0 0 0 10px rgba(102, 126, 234, 0.1);
+    }
+
+    100% {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2147483645;
+    pointer-events: none;
+}
+
+.scroll-arrow {
+    font-size: 48px;
+    color: rgba(102, 126, 234, 0.8);
+    animation: bounce 1s infinite;
+    text-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+.scroll-arrow.down {
+    animation: bounceDown 1s infinite;
+}
+
+.scroll-arrow.up {
+    animation: bounceUp 1s infinite;
+}
+
+@keyframes bounceDown {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes bounceUp {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(10px);
+    }
+
+    60% {
+        transform: translateY(5px);
+    }
+}
+
+/* Reading progress indicator */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    z-index: 2147483644;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+/* Notification */
+.autoscroll-notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2147483647;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    backdrop-filter: blur(10px);
+}
+
+.autoscroll-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Reading mode styles */
+body.autoscroll-reading-mode {
+    line-height: 1.8 !important;
+}
+
+body.autoscroll-reading-mode p {
+    margin-bottom: 1.2em !important;
+}
+
+body.autoscroll-reading-mode .autoscroll-panel {
+    background: linear-gradient(145deg, #f8f9ff, #e8ebf7);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .autoscroll-panel {
+        background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+
+    .autoscroll-speed-control label,
+    .status-item span:last-child {
+        color: #e0e0e0;
+    }
+
+    .status-label {
+        color: #999;
+    }
+
+    .direction-btn,
+    .main-btn,
+    .feature-btn {
+        background: #333;
+        border-color: #555;
+        color: #e0e0e0;
+    }
+
+    .direction-btn:hover,
+    .main-btn:hover,
+    .feature-btn:hover {
+        background: #404040;
+        border-color: #667eea;
+    }
+
+    #speed-slider {
+        background: #555;
+    }
+
+    .autoscroll-progress-bar {
+        background: #333;
+    }
+
+    body.autoscroll-reading-mode .autoscroll-panel {
+        background: linear-gradient(145deg, #2a2a3a, #1f1f2f);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #advanced-autoscroll-ui {
+        top: 10px;
+        right: 10px;
+    }
+
+    .autoscroll-panel {
+        width: 280px;
+    }
+
+    .autoscroll-toggle {
+        bottom: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .autoscroll-features {
+        flex-direction: column;
+    }
+
+    .feature-btn {
+        flex: none;
+        width: 100%;
+    }
+
+    .autoscroll-direction {
+        flex-direction: column;
+    }
+
+    .main-btn {
+        order: -1;
+        margin-bottom: 8px;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .autoscroll-panel {
+        border: 2px solid #000;
+    }
+
+    .direction-btn,
+    .main-btn,
+    .feature-btn {
+        border: 2px solid #000;
+    }
+
+    .autoscroll-header {
+        background: #000;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .autoscroll-toggle {
+        animation: none;
+    }
+
+    .scroll-arrow {
+        animation: none;
+    }
+}

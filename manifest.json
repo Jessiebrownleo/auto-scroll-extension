@@ -1,33 +1,84 @@
 {
     "manifest_version": 3,
-    "name": "Auto Scroll to End",
-    "version": "1.1",
-    "description": "Automatically scrolls to the end of pages with infinite content.",
+    "name": "Advanced Auto-Scroll Pro",
+    "version": "2.0.0",
+    "description": "The most advanced auto-scroll extension with AI-powered reading optimization, smart pause detection, and customizable controls.",
     "permissions": [
-        "scripting",
         "storage",
-        "activeTab"
+        "activeTab",
+        "scripting"
     ],
-    "action": {
-        "default_popup": "popup.html",
-        "default_icon": "icons/icon.png"
-    },
+    "host_permissions": [
+        "<all_urls>"
+    ],
     "background": {
         "service_worker": "background.js"
     },
-    "options_page": "options.html",
-    "commands": {
-        "start-scrolling": {
-            "suggested_key": {
-                "default": "Ctrl+Shift+S"
-            },
-            "description": "Start auto-scrolling"
-        },
-        "stop-scrolling": {
-            "suggested_key": {
-                "default": "Ctrl+Shift+X"
-            },
-            "description": "Stop auto-scrolling"
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "content.css"
+            ],
+            "run_at": "document_end"
         }
-    }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Advanced Auto-Scroll Pro",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "commands": {
+        "toggle-autoscroll": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+A"
+            },
+            "description": "Toggle auto-scroll on/off"
+        },
+        "increase-speed": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+Plus"
+            },
+            "description": "Increase scroll speed"
+        },
+        "decrease-speed": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+Minus"
+            },
+            "description": "Decrease scroll speed"
+        },
+        "smart-pause": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+P"
+            },
+            "description": "Smart pause at current position"
+        }
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "icons/*.png",
+                "sounds/*.mp3"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
 }

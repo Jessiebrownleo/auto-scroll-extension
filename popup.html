@@ -2,73 +2,361 @@
 <html>
 
 <head>
-    <title>Auto Scroll</title>
+    <meta charset="utf-8">
     <style>
         body {
-            font-family: sans-serif;
-            width: 240px;
-            padding: 10px;
+            width: 350px;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #f8f9ff, #e8ebf7);
         }
 
-        label {
-            display: block;
-            margin-top: 10px;
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.9;
             font-size: 14px;
         }
 
-        select,
-        input,
-        button {
-            width: 100%;
-            margin-top: 5px;
-            padding: 6px;
+        .content {
+            padding: 20px;
         }
 
-        #status {
-            margin-top: 10px;
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            border: 1px solid #667eea;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .settings-section h3 {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .setting-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .setting-label {
             font-size: 14px;
-            color: green;
+            color: #555;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 24px;
+            background: #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #667eea;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+
+        .preset-speeds {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .speed-preset {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .speed-preset:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .speed-preset.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .keyboard-shortcuts {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .shortcut:last-child {
+            margin-bottom: 0;
+        }
+
+        .shortcut-key {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 16px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .version {
+            opacity: 0.7;
         }
     </style>
 </head>
 
 <body>
-    <h3>Auto Scroll</h3>
+    <div class="header">
+        <h1>🔄 Auto-Scroll Pro</h1>
+        <p>Advanced scrolling with AI optimization</p>
+    </div>
 
-    <!-- Preset Selector -->
-    <label for="preset">Speed Preset:</label>
-    <select id="preset">
-        <option value="normal">Normal</option>
-        <option value="fast">Fast</option>
-        <option value="turbo">Turbo</option>
-        <option value="custom">Custom</option>
-    </select>
+    <div class="content">
+        <div class="quick-actions">
+            <button class="action-btn primary" id="start-btn">Start Scroll</button>
+            <button class="action-btn" id="stop-btn">Stop Scroll</button>
+            <button class="action-btn" id="show-ui-btn">Show Panel</button>
+            <button class="action-btn" id="settings-btn">Settings</button>
+        </div>
 
-    <!-- Custom Controls -->
-    <label>Delay (ms):</label>
-    <input id="delay" type="number" value="2000">
+        <div class="settings-section">
+            <h3>Quick Settings</h3>
+            <div class="setting-item">
+                <span class="setting-label">Smart Speed</span>
+                <div class="toggle-switch" id="smart-speed-toggle"></div>
+            </div>
+            <div class="setting-item">
+                <span class="setting-label">Pause on Hover</span>
+                <div class="toggle-switch active" id="hover-pause-toggle"></div>
+            </div>
+            <div class="setting-item">
+                <span class="setting-label">Visual Feedback</span>
+                <div class="toggle-switch active" id="visual-feedback-toggle"></div>
+            </div>
+            <div class="setting-item">
+                <span class="setting-label">Reading Optimization</span>
+                <div class="toggle-switch active" id="reading-opt-toggle"></div>
+            </div>
+        </div>
 
-    <label>Step (px):</label>
-    <input id="step" type="number" value="1000">
+        <div class="settings-section">
+            <h3>Speed Presets</h3>
+            <div class="preset-speeds">
+                <div class="speed-preset" data-speed="0.5">Slow<br>0.5x</div>
+                <div class="speed-preset active" data-speed="2">Normal<br>2x</div>
+                <div class="speed-preset" data-speed="4">Fast<br>4x</div>
+                <div class="speed-preset" data-speed="6">Ultra<br>6x</div>
+            </div>
+        </div>
 
-    <label>Max Attempts:</label>
-    <input id="maxAttempts" type="number" value="50">
+        <div class="settings-section">
+            <h3>Keyboard Shortcuts</h3>
+            <div class="keyboard-shortcuts">
+                <div class="shortcut">
+                    <span>Toggle Scroll</span>
+                    <span class="shortcut-key">Ctrl+Shift+A</span>
+                </div>
+                <div class="shortcut">
+                    <span>Increase Speed</span>
+                    <span class="shortcut-key">Ctrl+Shift++</span>
+                </div>
+                <div class="shortcut">
+                    <span>Decrease Speed</span>
+                    <span class="shortcut-key">Ctrl+Shift+-</span>
+                </div>
+                <div class="shortcut">
+                    <span>Smart Pause</span>
+                    <span class="shortcut-key">Ctrl+Shift+P</span>
+                </div>
+                <div class="shortcut">
+                    <span>Stop (Emergency)</span>
+                    <span class="shortcut-key">Esc</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- Mode Selector -->
-    <label for="mode">Mode:</label>
-    <select id="mode">
-        <option value="smooth">Smooth Scroll</option>
-        <option value="instant">Instant Jump</option>
-        <option value="continuous">Continuous</option>
-    </select>
+    <div class="footer">
+        <div>Advanced Auto-Scroll Pro</div>
+        <div class="version">v2.0.0 - AI-Powered Scrolling</div>
+    </div>
 
-    <!-- Control Buttons -->
-    <button id="save">💾 Save Settings</button>
-    <button id="start">▶️ Start Scrolling</button>
-    <button id="stop">⏹️ Stop</button>
+    <script>
+        // Popup functionality
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load saved settings
+            const result = await chrome.storage.sync.get('autoScrollSettings');
+            const settings = result.autoScrollSettings || {};
 
-    <p id="status"></p>
+            // Initialize toggles based on saved settings
+            updateToggle('smart-speed-toggle', settings.smartSpeed !== false);
+            updateToggle('hover-pause-toggle', settings.pauseOnHover !== false);
+            updateToggle('visual-feedback-toggle', settings.visualFeedback !== false);
+            updateToggle('reading-opt-toggle', settings.readingOptimization !== false);
+
+            // Quick action buttons
+            document.getElementById('start-btn').addEventListener('click', () => {
+                sendMessageToActiveTab({ action: 'start' });
+                window.close();
+            });
+
+            document.getElementById('stop-btn').addEventListener('click', () => {
+                sendMessageToActiveTab({ action: 'stop' });
+                window.close();
+            });
+
+            document.getElementById('show-ui-btn').addEventListener('click', () => {
+                sendMessageToActiveTab({ action: 'showUI' });
+                window.close();
+            });
+
+            // Toggle switches
+            document.querySelectorAll('.toggle-switch').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const isActive = toggle.classList.contains('active');
+                    toggle.classList.toggle('active');
+
+                    const settingMap = {
+                        'smart-speed-toggle': 'smartSpeed',
+                        'hover-pause-toggle': 'pauseOnHover',
+                        'visual-feedback-toggle': 'visualFeedback',
+                        'reading-opt-toggle': 'readingOptimization'
+                    };
+
+                    const settingKey = settingMap[toggle.id];
+                    if (settingKey) {
+                        updateSetting(settingKey, !isActive);
+                    }
+                });
+            });
+
+            // Speed presets
+            document.querySelectorAll('.speed-preset').forEach(preset => {
+                preset.addEventListener('click', () => {
+                    // Remove active class from all presets
+                    document.querySelectorAll('.speed-preset').forEach(p => p.classList.remove('active'));
+                    // Add active class to clicked preset
+                    preset.classList.add('active');
+
+                    const speed = parseFloat(preset.dataset.speed);
+                    sendMessageToActiveTab({ action: 'setSpeed', speed });
+                    updateSetting('defaultSpeed', speed);
+                });
+            });
+        });
+
+        function updateToggle(id, active) {
+            const toggle = document.getElementById(id);
+            if (toggle) {
+                toggle.classList.toggle('active', active);
+            }
+        }
+
+        async function updateSetting(key, value) {
+            const result = await chrome.storage.sync.get('autoScrollSettings');
+            const settings = result.autoScrollSettings || {};
+            settings[key] = value;
+            await chrome.storage.sync.set({ autoScrollSettings: settings });
+        }
+
+        async function sendMessageToActiveTab(message) {
+            try {
+                const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+                if (tab) {
+                    await chrome.tabs.sendMessage(tab.id, message);
+                }
+            } catch (error) {
+                console.log('Could not send message to content script:', error);
+            }
+        }
+    </script>
 </body>
-<script src="popup.js"></script>
 
 </html>
