@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Auto Scroll Settings</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+        }
+
+        select,
+        input {
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 10px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Auto Scroll Settings</h2>
+
+    <label>Scroll Delay:</label>
+    <select id="delay">
+        <option value="1000">Fast (1s)</option>
+        <option value="2000">Normal (2s)</option>
+        <option value="4000">Slow (4s)</option>
+        <option value="6000">Very Slow (6s)</option>
+    </select>
+
+    <label>Scroll Step:</label>
+    <select id="step">
+        <option value="500">Small (500px)</option>
+        <option value="1000">Medium (1000px)</option>
+        <option value="2000">Large (2000px)</option>
+    </select>
+
+    <label>Max Attempts:</label>
+    <input id="maxAttempts" type="number" min="1" max="200">
+
+    <br>
+    <button id="save">Save</button>
+    <p id="status"></p>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

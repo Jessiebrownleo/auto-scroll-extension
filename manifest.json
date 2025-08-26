@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Auto Scroll to End",
+    "version": "1.1",
+    "description": "Automatically scrolls to the end of pages with infinite content.",
+    "permissions": [
+        "scripting",
+        "storage",
+        "activeTab"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": "icons/icon.png"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "options_page": "options.html",
+    "commands": {
+        "start-scrolling": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+S"
+            },
+            "description": "Start auto-scrolling"
+        },
+        "stop-scrolling": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+X"
+            },
+            "description": "Stop auto-scrolling"
+        }
+    }
+}

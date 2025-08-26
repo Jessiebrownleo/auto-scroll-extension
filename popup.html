@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Auto Scroll</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            width: 240px;
+            padding: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        select,
+        input,
+        button {
+            width: 100%;
+            margin-top: 5px;
+            padding: 6px;
+        }
+
+        #status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>Auto Scroll</h3>
+
+    <!-- Preset Selector -->
+    <label for="preset">Speed Preset:</label>
+    <select id="preset">
+        <option value="normal">Normal</option>
+        <option value="fast">Fast</option>
+        <option value="turbo">Turbo</option>
+        <option value="custom">Custom</option>
+    </select>
+
+    <!-- Custom Controls -->
+    <label>Delay (ms):</label>
+    <input id="delay" type="number" value="2000">
+
+    <label>Step (px):</label>
+    <input id="step" type="number" value="1000">
+
+    <label>Max Attempts:</label>
+    <input id="maxAttempts" type="number" value="50">
+
+    <!-- Mode Selector -->
+    <label for="mode">Mode:</label>
+    <select id="mode">
+        <option value="smooth">Smooth Scroll</option>
+        <option value="instant">Instant Jump</option>
+        <option value="continuous">Continuous</option>
+    </select>
+
+    <!-- Control Buttons -->
+    <button id="save">💾 Save Settings</button>
+    <button id="start">▶️ Start Scrolling</button>
+    <button id="stop">⏹️ Stop</button>
+
+    <p id="status"></p>
+</body>
+<script src="popup.js"></script>
+
+</html>
